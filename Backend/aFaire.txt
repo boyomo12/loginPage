@@ -1,0 +1,94 @@
+1️⃣ Bases des architectures backend
+Monolithic vs Microservices
+Monolithique : tout dans un seul service
+Microservices : plusieurs services indépendants, chacun avec sa propre responsabilité
+Pourquoi les microservices
+Scalabilité horizontale
+Maintenabilité
+Déploiement indépendant
+Communication entre microservices
+HTTP REST / JSON
+gRPC
+Messaging / queues (RabbitMQ, Kafka)
+2️⃣ Services et ports
+Chaque microservice peut tourner sur un port différent
+Chaque service a son API propre
+Gateway / API Gateway
+Route les requêtes vers le bon service
+Peut gérer l’auth, throttling, logging
+Load Balancer
+Répartit la charge entre plusieurs instances d’un service
+Peut être en round-robin, least connections, etc.
+3️⃣ Bases de données
+Bases relationnelles (PostgreSQL, MySQL)
+Tables normales pour les données critiques
+JSONB pour les données flexibles
+Bases NoSQL (MongoDB, Redis)
+Stockage clé/valeur
+Très rapide, souvent utilisé comme cache ou pour sessions
+Cache / optimisation
+Cache local (mémoire par instance Flask)
+Cache distribué (Redis, Memcached)
+Bottleneck
+La DB est souvent le point de saturation
+Besoin de réplication, sharding, indexation, batching
+4️⃣ Scaling et résilience
+Scaling horizontal
+Ajouter des instances de service
+Scaling vertical
+Ajouter CPU / RAM à une instance
+Multi-level cache
+L1 : cache local
+L2 : Redis
+L3 : DB
+Goulots d’étranglement
+DB, cache, réseau, CPU
+High availability / fault tolerance
+Redis cluster
+PostgreSQL replicas
+Load balancer actif/passif ou actif/actif
+5️⃣ Workflow d’une requête typique
+Client → Gateway → Service (Flask) → L1 Cache → Redis → PostgreSQL
+Vérifie cache local → Redis → DB
+Réduit la latence et la charge sur la DB
+Prévoit la cohérence des données
+6️⃣ Monitoring
+Pourquoi
+Identifier les goulots
+Mesurer la charge maximale
+Outils
+Prometheus + Grafana
+APM (NewRelic, Datadog)
+Logs structurés
+Métriques à suivre
+Latence (moyenne, p95, p99)
+CPU / RAM
+RPS (requests per second)
+Hit/Miss cache
+Erreurs 5xx / timeouts
+Utilisation DB (connexions, locks, requêtes lentes)
+7️⃣ Tests de charge (Load Testing / Stress Testing)
+Outils
+Locust (Python)
+JMeter
+wrk / hey
+Artillery
+Méthodologie
+Définir les métriques à mesurer
+Créer des scénarios réalistes (GET, POST, queries complexes)
+Monter progressivement la charge
+Identifier les goulots
+Optimiser et recommencer
+Objectif
+Déterminer le RPS maximal stable
+Identifier les composants saturés
+8️⃣ Concepts avancés
+Async / non-blocking
+Pour gérer beaucoup de requêtes simultanées
+Queues / messaging
+Découpler les services
+Ex : Kafka, RabbitMQ
+Circuit breaker / retry
+Pour éviter que la saturation d’un service fasse tomber tout le système
+Rate limiting / throttling
+Protection contre le surchargement
